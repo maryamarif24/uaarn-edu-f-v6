@@ -47,11 +47,12 @@ export default function AskPage() {
         setMessages((prev) => [...prev, { role: "ai", content: data.reply }]);
       }
     } catch (error) {
-      setMessages((prev) => [
-        ...prev,
-        { role: "ai", content: "Network error. Please try again." },
-      ]);
-    } finally {
+        console.error("Chat request failed:", error);
+        setMessages((prev) => [
+          ...prev,
+          { role: "ai", content: "Network error. Please try again." },
+        ]);
+      } finally {
       setLoading(false);
     }
   };

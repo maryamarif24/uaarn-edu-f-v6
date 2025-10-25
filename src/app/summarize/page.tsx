@@ -98,9 +98,13 @@ export default function SummarizePage() {
 
       const data = await response.json();
       setSummary(data.output);
-    } catch (err: any) {
-      setError(err.message || "Something went wrong");
-    } finally {
+    } catch (err: unknown) {
+        if (err instanceof Error) {
+          setError(err.message);
+        } else {
+          setError("Something went wrong");
+        }
+      } finally {
       setLoading(false);
     }
   }

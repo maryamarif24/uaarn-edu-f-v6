@@ -11,7 +11,7 @@ export default function Navbar() {
   return (
     <nav className="flex items-center justify-between px-8 py-4 bg-white border-b border-slate-200 shadow-sm sticky top-0 z-50">
       {/* Logo */}
-      <a href="/" className="text-3xl font-bold text-blue-600">UAARN</a>
+      <Link href="/" className="text-3xl font-bold text-blue-600">UAARN</Link>
 
       {/* Desktop Menu */}
       <div className="hidden md:flex items-center space-x-6 text-slate-700 text-xl">

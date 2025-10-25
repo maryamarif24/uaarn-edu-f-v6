@@ -72,11 +72,17 @@ export default function UploadNotes() {
       } else {
         throw new Error(result.error || "Failed to add note");
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Upload failed:", error);
+
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again later.";
+
       Swal.fire({
         title: "❌ Upload Failed",
-        text: error.message || "Something went wrong. Please try again later.",
+        text: errorMessage,
         icon: "error",
         confirmButtonColor: "#2563eb",
       });

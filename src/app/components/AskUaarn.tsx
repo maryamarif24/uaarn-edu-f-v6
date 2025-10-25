@@ -37,7 +37,7 @@ export default function AskUAARN() {
           setAnswer(data.reply);
         }
       }
-    } catch (err: any) {
+    } catch {
       setError("Network error. Please check your server.");
     }
 
