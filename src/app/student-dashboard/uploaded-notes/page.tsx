@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { getNotes } from "@/sanity/lib/client";
+import { FileText, ArrowLeft, Eye, Download } from "lucide-react"; // ✅ Added icons
 
 type Note = {
   _id: string;
@@ -41,14 +42,18 @@ export default function UploadedNotesPage() {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex justify-between items-center mb-10">
-          <h1 className="text-3xl font-bold text-slate-800 tracking-tight">
-            📘 Uploaded Notes
-          </h1>
+          <div className="flex items-center gap-2">
+            <FileText className="w-8 h-8 text-indigo-600" />
+            <h1 className="text-3xl font-bold text-slate-800 tracking-tight">
+              Uploaded Notes
+            </h1>
+          </div>
           <button
             onClick={() => router.push("/student-dashboard")}
-            className="bg-gradient-to-r from-slate-600 to-slate-700 text-white px-5 py-2.5 rounded-xl cursor-pointer shadow hover:shadow-md hover:from-slate-700 hover:to-slate-800 transition-all"
+            className="flex items-center gap-2 bg-gradient-to-r from-slate-600 to-slate-700 text-white px-5 py-2.5 rounded-xl cursor-pointer shadow hover:shadow-md hover:from-slate-700 hover:to-slate-800 transition-all"
           >
-            ← Back to Dashboard
+            <ArrowLeft className="w-4 h-4" />
+            Back to Dashboard
           </button>
         </div>
 
@@ -77,8 +82,9 @@ export default function UploadedNotesPage() {
                   <a
                     href={note.fileUrl}
                     target="_blank"
-                    className="flex-1 text-center bg-gradient-to-r from-indigo-500 to-blue-600 text-white py-2 rounded-xl shadow hover:from-indigo-600 hover:to-blue-700 transition-all"
+                    className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-500 to-blue-600 text-white py-2 rounded-xl shadow hover:from-indigo-600 hover:to-blue-700 transition-all"
                   >
+                    <Eye className="w-4 h-4" />
                     View
                   </a>
 
@@ -86,8 +92,9 @@ export default function UploadedNotesPage() {
                   <a
                     href={note.fileUrl}
                     download
-                    className="flex-1 text-center bg-gradient-to-r from-sky-500 to-cyan-600 text-white py-2 rounded-xl shadow hover:from-sky-600 hover:to-cyan-700 transition-all"
+                    className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-sky-500 to-cyan-600 text-white py-2 rounded-xl shadow hover:from-sky-600 hover:to-cyan-700 transition-all"
                   >
+                    <Download className="w-4 h-4" />
                     Download
                   </a>
                 </div>

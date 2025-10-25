@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import FeatureCard from "./components/FeatureCard";
+import { Sparkles, ShieldCheck, Code } from "lucide-react";
 import ContactPage from "./contact/page";
 import CoursesPage from "./courses/page";
 import AboutPage from "./about/page";
@@ -45,20 +46,22 @@ export default function HomePage() {
           </h3>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             <FeatureCard
-              title="AI-Powered Q&A"
-              desc="Ask any question and get instant, detailed answers with explanations powered by Gemini AI."
-              icon="🤖"
-            />
-            <FeatureCard
-              title="Personalized Learning"
-              desc="UAARN learns your study patterns and provides intelligent topic guidance and summaries."
-              icon="🎯"
-            />
-            <FeatureCard
-              title="Simple & Fast"
-              desc="No complex setup — just ask, learn, and grow with a few clicks."
-              icon="⚡"
-            />
+  title="Smart AI"
+  desc="Enhance your workflow with intelligent automation and insights."
+  icon={Sparkles}   // ✅ Component, not a string or emoji
+/>
+
+<FeatureCard
+  title="Secure Platform"
+  desc="Your data is protected with advanced encryption and access control."
+  icon={ShieldCheck}
+/>
+
+<FeatureCard
+  title="Developer Friendly"
+  desc="Built with modern technologies for easy customization and speed."
+  icon={Code}
+/>
           </div>
         </div>
       </section>

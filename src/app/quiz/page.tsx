@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Send } from "lucide-react";
+import { Send, Brain, Sparkles, CheckCircle, AlertCircle } from "lucide-react";
+import UpgradeButton from "../components/upgradeButton";
 
 export default function QuizPage() {
   type Quiz = {
@@ -38,7 +39,6 @@ export default function QuizPage() {
         throw new Error(`Backend error: ${res.status}`);
       }
 
-      // Create a reader to process the stream
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
@@ -53,7 +53,6 @@ export default function QuizPage() {
         if (done) break;
         buffer += decoder.decode(value, { stream: true });
 
-        // Update live text in the UI
         setMessages((prev) => {
           const last = prev[prev.length - 1];
           if (last.role === "ai") {
@@ -63,7 +62,6 @@ export default function QuizPage() {
         });
       }
 
-      // Try parsing JSON once full text received
       try {
         const jsonStart = buffer.indexOf("[");
         const jsonEnd = buffer.lastIndexOf("]");
@@ -78,12 +76,12 @@ export default function QuizPage() {
         console.error("Parsing error:", err);
         setMessages((prev) => [
           ...prev.slice(0, -1),
-          { role: "ai", content: "⚠️ Could not parse quiz JSON properly." },
+          { role: "ai", content: "Could not parse quiz JSON properly." },
         ]);
       }
     } catch (error) {
       console.error("Error fetching quiz:", error);
-      alert("❌ Error generating quiz. Check backend logs.");
+      alert("Error generating quiz. Check backend logs.");
     } finally {
       setLoading(false);
     }
@@ -101,17 +99,23 @@ export default function QuizPage() {
       <div className="w-full max-w-5xl bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col h-[80vh]">
         {/* Header */}
         <div className="border-b border-slate-200 px-6 py-4 flex justify-between items-center">
-          <h2 className="text-xl font-semibold text-slate-800">
-            Quiz Generator 🧠
+          <h2 className="text-xl font-semibold text-slate-800 flex items-center gap-2">
+            <Brain className="w-5 h-5 text-blue-600" />
+            Quiz Generator
           </h2>
-          <span className="text-sm text-slate-500">AI Learning Assistant</span>
+          <span className="text-sm text-slate-500 flex items-center gap-1">
+            <Sparkles className="w-4 h-4 text-yellow-500" />
+            AI Learning Assistant
+          </span>
+          <UpgradeButton />
         </div>
 
         {/* Chat Area */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {messages.length === 0 && (
-            <p className="text-center text-slate-400 mt-10">
-              Type a topic to generate an AI quiz ✨
+            <p className="text-center text-slate-400 mt-10 flex justify-center items-center gap-2">
+              <Sparkles className="w-4 h-4 text-yellow-500" />
+              Type a topic to generate an AI quiz
             </p>
           )}
 
@@ -151,14 +155,18 @@ export default function QuizPage() {
                             </li>
                           ))}
                         </ul>
-                        <p className="text-xs text-slate-500 mt-2">
-                          ✅ Correct Answer: <b>{q.answer}</b>
+                        <p className="text-xs text-slate-500 mt-2 flex items-center gap-1">
+                          <CheckCircle className="w-4 h-4 text-green-600" />
+                          Correct Answer: <b>{q.answer}</b>
                         </p>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="whitespace-pre-wrap text-slate-500">
+                  <div className="whitespace-pre-wrap text-slate-500 flex items-center gap-2">
+                    {msg.content.includes("Could not parse") && (
+                      <AlertCircle className="w-4 h-4 text-red-600" />
+                    )}
                     {msg.content}
                   </div>
                 )}

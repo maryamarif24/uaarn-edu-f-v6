@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import { BookOpen, FileUp, Brain } from "lucide-react";
+import { BookOpen, FileUp, Brain, Hand } from "lucide-react"; // ✅ Added Hand icon
 import Link from "next/link";
 
 export default async function TeacherDashboard() {
@@ -16,13 +16,11 @@ export default async function TeacherDashboard() {
       <div className="bg-white/90 backdrop-blur-md border border-slate-200 shadow-xl rounded-2xl p-8 w-full max-w-5xl">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-slate-800">
-              Welcome, {user.firstName}! 👋
+          <div className="flex items-center gap-3">
+            <h1 className="text-3xl font-bold text-slate-800 flex items-center gap-2">
+              Welcome, {user.firstName}!
+              <Hand className="w-7 h-7 text-indigo-500" /> {/* 👋 replaced with icon */}
             </h1>
-            <p className="text-slate-500 mt-1">
-              Manage your courses, notes, and quizzes for your students.
-            </p>
           </div>
           <Image
             src={user.imageUrl || "/default-avatar.png"}

@@ -1,68 +1,107 @@
 "use client";
 
 import Link from "next/link";
+import { X } from "lucide-react";
 
 export default function PlansModal({ onCloseAction }: { onCloseAction: () => void }) {
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm z-50">
-      <div className="bg-white rounded-2xl shadow-xl px-18 py-8 w-[80%] justify-between items-center relative">
-        <h2 className="text-4xl font-bold mb-10 text-center text-gray-800 font-sans my-4">Choose Your Plan</h2>
+      <div className="bg-white rounded-2xl shadow-2xl px-10 py-10 w-[85%] max-w-6xl relative">
+        {/* Title */}
+        <h2 className="text-4xl font-bold mb-12 text-center text-gray-800 font-sans">
+          Choose Your Plan
+        </h2>
 
-        <div className="space-x-4 flex mb-10">
-          <div className="w-[35%] border-2 px-6 py-8 rounded-lg hover:shadow-md hover:bg-slate-100 transition hover-lift">
-            <h3 className="font-bold text-3xl font-serif mb-4 text-center">Free Plan</h3>
-            <p className="mb-5 text-[1.1rem] text-green-500 text-center">$0/month – Ideal for individuals</p>
-            <p>
-              ✔️ Access to basic AI tutoring <br/>
-              ✔️ Up to 5 lessons per week <br/>
-              ✔️ Basic progress tracking <br/>
-              ✔️ Community support
-              <br/>
-              <Link href="/sign-in">
-                <button className="hover:cursor-pointer mt-5 border bg-blue-600 text-white p-2 text-center rounded-2xl w-[50%]">Get Started</button>
-              </Link>
-            </p>
+        {/* Plans */}
+        <div className="flex justify-center gap-6 flex-wrap">
+          {/* Free Plan */}
+          <div className="w-[30%] min-w-[280px] flex flex-col justify-between border-2 border-slate-200 
+                          px-6 py-8 rounded-xl hover:scale-105 hover:border-blue-400 
+                          hover:shadow-lg hover:bg-slate-50 transition-all duration-300">
+            <div>
+              <h3 className="font-bold text-3xl font-serif mb-4 text-center">Free Plan</h3>
+              <p className="mb-5 text-[1.1rem] text-green-500 text-center">
+                $0/month – Ideal for individuals
+              </p>
+              <ul className="text-slate-700 text-sm leading-relaxed space-y-1">
+                <li>✔️ Access to basic AI tutoring</li>
+                <li>✔️ Up to 5 lessons per week</li>
+                <li>✔️ Basic progress tracking</li>
+                <li>✔️ Community support</li>
+              </ul>
+            </div>
+            <Link href="/sign-in" className="flex justify-center mt-8">
+              <button className="bg-gradient-to-r from-blue-600 to-indigo-700 
+                                 text-white py-2.5 px-6 rounded-xl font-medium shadow-md 
+                                 hover:shadow-lg hover:from-blue-500 hover:to-indigo-600 
+                                 transition-all duration-300">
+                Get Started
+              </button>
+            </Link>
           </div>
-          <div className="w-[35%] border-2 px-6 py-8 rounded-lg hover:shadow-md hover:bg-slate-100 transition hover-lift">
-            <h3 className="font-bold text-3xl font-serif mb-4 text-center">Pro Plan</h3>
-            <p className="mb-5 text-[1.1rem] text-green-500 text-center">$10/month – For Students & Teachers</p>
-            <p>
-              ✔️ Unlimited AI tutoring sessions <br/>
-              ✔️ Advanced progress analytics <br/>
-              ✔️ Custom learning paths <br/>
-              ✔️ Priority email support <br/>
-              ✔️ Export reports <br/>
-              ✔️ Ad-free experience <br/>
-              ✔️ Offline lesson access <br/>
-              ✔️ Personalized recommendations <br/>
-              <br/>
-              <button className="hover:cursor-pointer mt-5 border bg-blue-600 text-white p-2 text-center rounded-2xl w-[50%]">Start Free Trial</button>
-            </p>
+
+          {/* Pro Plan */}
+          <div className="w-[30%] min-w-[280px] flex flex-col justify-between border-2 border-slate-200 
+                          px-6 py-8 rounded-xl hover:scale-105 hover:border-purple-500 
+                          hover:shadow-lg hover:bg-slate-50 transition-all duration-300">
+            <div>
+              <h3 className="font-bold text-3xl font-serif mb-4 text-center">Pro Plan</h3>
+              <p className="mb-5 text-[1.1rem] text-green-500 text-center">
+                $10/month – For Students & Teachers
+              </p>
+              <ul className="text-slate-700 text-sm leading-relaxed space-y-1">
+                <li>✔️ Unlimited AI tutoring sessions</li>
+                <li>✔️ Advanced progress analytics</li>
+                <li>✔️ Custom learning paths</li>
+                <li>✔️ Priority email support</li>
+                <li>✔️ Export reports</li>
+                <li>✔️ Ad-free experience</li>
+                <li>✔️ Offline lesson access</li>
+                <li>✔️ Personalized recommendations</li>
+              </ul>
+            </div>
+            <button className="bg-gradient-to-r from-blue-600 to-indigo-700 
+                               text-white py-2.5 px-6 rounded-xl font-medium shadow-md 
+                               hover:shadow-lg hover:from-blue-500 hover:to-indigo-600 
+                               transition-all duration-300 mt-8 mx-auto">
+              Start Free Trial
+            </button>
           </div>
-          <div className="w-[35%] border-2 px-6 py-8 rounded-lg hover:shadow-md hover:bg-slate-100 transition hover-lift">
-            <h3 className="font-bold text-3xl font-serif mb-4 text-center">Enterprise</h3>
-            <p className="mb-5 text-[1.1rem] text-green-500 text-center">Custom solutions for large organizations</p>
-            <p>
-              ✔️ Unlimited everything <br/>
-              ✔️ Dedicated account manager <br/>
-              ✔️ Custom integrations <br/>
-              ✔️ Advanced analytics dashboard <br/>
-              ✔️ SSO & SAML support <br/>
-              ✔️ 24/7 phone support <br/>
-              ✔️ Custom branding <br/>
-              ✔️ API access <br/>
-              <br/>
-              <button className="hover:cursor-pointer mt-5 border bg-blue-600 text-white p-2 text-center rounded-2xl w-[50%]">Contact Sales</button>
-            </p>
+
+          {/* Enterprise Plan */}
+          <div className="w-[30%] min-w-[280px] flex flex-col justify-between border-2 border-slate-200 
+                          px-6 py-8 rounded-xl hover:scale-105 hover:border-pink-500 
+                          hover:shadow-lg hover:bg-slate-50 transition-all duration-300">
+            <div>
+              <h3 className="font-bold text-3xl font-serif mb-4 text-center">Enterprise</h3>
+              <p className="mb-5 text-[1.1rem] text-green-500 text-center">
+                Custom solutions for large organizations
+              </p>
+              <ul className="text-slate-700 text-sm leading-relaxed space-y-1">
+                <li>✔️ Unlimited everything</li>
+                <li>✔️ Dedicated account manager</li>
+                <li>✔️ Custom integrations</li>
+                <li>✔️ Advanced analytics dashboard</li>
+                <li>✔️ SSO & SAML support</li>
+                <li>✔️ 24/7 phone support</li>
+                <li>✔️ Custom branding</li>
+                <li>✔️ API access</li>
+              </ul>
+            </div>
+            <button className="bg-gradient-to-r from-blue-600 to-indigo-700 
+                               text-white py-2.5 px-6 rounded-xl font-medium shadow-md 
+                               hover:shadow-lg hover:from-blue-500 hover:to-indigo-600 
+                               transition-all duration-300 mt-8 mx-auto">
+              Contact Sales
+            </button>
           </div>
         </div>
 
-        <button
+        {/* Close button */}
+        <X
           onClick={onCloseAction}
-          className="absolute top-3 right-3 text-gray-600 hover:text-gray-900 font-bold text-2xl m-4 hover:cursor-pointer"
-        >
-          ✕
-        </button>
+          className="absolute top-5 right-5 text-gray-500 hover:text-gray-800 w-7 h-7 cursor-pointer transition"
+        />
       </div>
     </div>
   );

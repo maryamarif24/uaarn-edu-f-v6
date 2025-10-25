@@ -2,6 +2,18 @@
 import { useState, useEffect, useRef } from "react";
 import { useUser, RedirectToSignIn } from "@clerk/nextjs";
 import { useRouter, useSearchParams } from "next/navigation";
+import {
+  Youtube,
+  FileUp,
+  FileText,
+  Volume2,
+  Square,
+  Download,
+  File,
+  Sparkles,
+  Brain,
+  RotateCcw,
+} from "lucide-react";
 
 export default function SummarizePage() {
   const { isLoaded, isSignedIn } = useUser();
@@ -35,7 +47,10 @@ export default function SummarizePage() {
     }
   }, [prefilledLink]);
 
-  if (!isLoaded) return <div className="text-center mt-20 text-slate-500">Loading...</div>;
+  if (!isLoaded)
+    return (
+      <div className="text-center mt-20 text-slate-500">Loading...</div>
+    );
   if (!isSignedIn) return <RedirectToSignIn />;
 
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -138,8 +153,8 @@ export default function SummarizePage() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-slate-50 to-indigo-100 py-16 px-6">
       <div className="max-w-4xl mx-auto bg-white/80 backdrop-blur-md border border-slate-200 shadow-lg rounded-2xl p-8">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-slate-900 mb-4">
-            🎯 Summarize Your Lecture or Notes
+          <h1 className="text-3xl font-bold text-slate-900 mb-4 flex items-center justify-center gap-2">
+            <Sparkles className="text-blue-600" /> Summarize Your Lecture or Notes
           </h1>
           <p className="text-slate-600 text-sm max-w-2xl mx-auto">
             Upload a transcript, paste notes, or share a YouTube lecture link — let AI generate a concise and clear summary for you.
@@ -148,13 +163,13 @@ export default function SummarizePage() {
 
         <div className="flex flex-wrap justify-center gap-3 mb-6">
           <OptionButton active={source === "youtube"} onClick={() => setSource("youtube")}>
-            🎥 YouTube Link
+            <Youtube className="w-4 h-4 mr-2" /> YouTube Link
           </OptionButton>
           <OptionButton active={source === "upload"} onClick={() => setSource("upload")}>
-            📄 Upload File
+            <FileUp className="w-4 h-4 mr-2" /> Upload File
           </OptionButton>
           <OptionButton active={source === "text"} onClick={() => setSource("text")}>
-            ✏️ Paste Text
+            <FileText className="w-4 h-4 mr-2" /> Paste Text
           </OptionButton>
         </div>
 
@@ -206,9 +221,10 @@ export default function SummarizePage() {
           <button
             onClick={handleSummarize}
             disabled={loading}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-medium disabled:opacity-50 transition"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-medium disabled:opacity-50 transition flex items-center gap-2"
           >
-            {loading ? "Summarizing..." : "✨ Summarize"}
+            <Sparkles className="w-4 h-4" />
+            {loading ? "Summarizing..." : "Summarize"}
           </button>
 
           {summary && (
@@ -216,30 +232,30 @@ export default function SummarizePage() {
               {!isPlaying && (
                 <button
                   onClick={handleTTS}
-                  className="px-5 py-2.5 rounded-lg bg-green-600 text-white hover:bg-green-700 transition font-medium"
+                  className="px-5 py-2.5 rounded-lg bg-green-600 text-white hover:bg-green-700 transition font-medium flex items-center gap-2"
                 >
-                  🔊 Listen
+                  <Volume2 className="w-4 h-4" /> Listen
                 </button>
               )}
               {isPlaying && (
                 <button
                   onClick={handleStopTTS}
-                  className="px-5 py-2.5 rounded-lg bg-red-600 text-white hover:bg-red-700 transition font-medium"
+                  className="px-5 py-2.5 rounded-lg bg-red-600 text-white hover:bg-red-700 transition font-medium flex items-center gap-2"
                 >
-                  🛑 Stop
+                  <Square className="w-4 h-4" /> Stop
                 </button>
               )}
               <button
                 onClick={() => handleDownload("txt")}
-                className="px-5 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-100 transition text-slate-700 font-medium"
+                className="px-5 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-100 transition text-slate-700 font-medium flex items-center gap-2"
               >
-                📥 TXT
+                <Download className="w-4 h-4" /> TXT
               </button>
               <button
                 onClick={() => handleDownload("pdf")}
-                className="px-5 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-100 transition text-slate-700 font-medium"
+                className="px-5 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-100 transition text-slate-700 font-medium flex items-center gap-2"
               >
-                📄 PDF
+                <File className="w-4 h-4" /> PDF
               </button>
             </>
           )}
@@ -252,17 +268,19 @@ export default function SummarizePage() {
               setError(null);
               setFile(null);
               setFileName(null);
-              handleStopTTS(); 
+              handleStopTTS();
             }}
-            className="px-5 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-100 transition text-slate-700 font-medium"
+            className="px-5 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-100 transition text-slate-700 font-medium flex items-center gap-2"
           >
-            Reset
+            <RotateCcw className="w-4 h-4" /> Reset
           </button>
         </div>
 
         {summary && (
           <div className="mt-8 bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 rounded-xl p-6 shadow-inner">
-            <h3 className="font-semibold text-lg mb-3 text-slate-800">🧠 AI Summary</h3>
+            <h3 className="font-semibold text-lg mb-3 text-slate-800 flex items-center gap-2">
+              <Brain className="w-5 h-5 text-blue-600" /> AI Summary
+            </h3>
             <div className="text-slate-700 text-sm leading-relaxed whitespace-pre-line">
               {summary}
             </div>
@@ -285,7 +303,7 @@ function OptionButton({
   return (
     <button
       onClick={onClick}
-      className={`px-4 py-2 rounded-full border transition font-medium ${
+      className={`px-4 py-2 rounded-full border transition font-medium flex items-center ${
         active
           ? "bg-blue-600 text-white border-blue-600 shadow-sm"
           : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"

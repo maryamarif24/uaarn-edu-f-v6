@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useState, ChangeEvent, FormEvent } from "react";
+import { Mail, Globe, MapPin } from "lucide-react";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    message: ""
+    message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -24,7 +25,7 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           access_key: "fc3dea13-38da-4a57-a917-372d7f3089d6",
-          ...formData
+          ...formData,
         }),
       });
 
@@ -42,10 +43,12 @@ export default function ContactForm() {
     }
   };
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -61,9 +64,15 @@ export default function ContactForm() {
               Just fill out the form and our team will get back to you soon.
             </p>
             <div className="space-y-3 text-blue-50">
-              <p>📧 support@uaarn.com</p>
-              <p>🌐 www.uaarn.com</p>
-              <p>📍 Karachi, Pakistan</p>
+              <p className="flex items-center gap-2">
+                <Mail className="w-5 h-5" /> support@uaarn.com
+              </p>
+              <p className="flex items-center gap-2">
+                <Globe className="w-5 h-5" /> www.uaarn.com
+              </p>
+              <p className="flex items-center gap-2">
+                <MapPin className="w-5 h-5" /> Karachi, Pakistan
+              </p>
             </div>
           </div>
 
@@ -115,9 +124,7 @@ export default function ContactForm() {
               </div>
             )}
             {error && (
-              <div className="mt-3 text-red-600 text-sm">
-                ⚠️ {error}
-              </div>
+              <div className="mt-3 text-red-600 text-sm">⚠️ {error}</div>
             )}
           </div>
         </div>

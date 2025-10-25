@@ -2,6 +2,7 @@
 
 import { useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
+import { BookOpenCheck, GraduationCap } from "lucide-react";
 
 export default function SelectRolePage() {
   const { user } = useUser();
@@ -35,7 +36,9 @@ export default function SelectRolePage() {
         >
           <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-indigo-100 opacity-0 group-hover:opacity-100 transition-all duration-300" />
           <div className="relative z-10">
-            <div className="text-5xl mb-3">👩‍🏫</div>
+            <div className="flex justify-center mb-3 text-blue-600">
+              <BookOpenCheck className="w-12 h-12" strokeWidth={1.8} />
+            </div>
             <h3 className="text-2xl font-semibold text-slate-800 mb-2">
               I&apos;m a Teacher
             </h3>
@@ -55,7 +58,9 @@ export default function SelectRolePage() {
         >
           <div className="absolute inset-0 bg-gradient-to-br from-green-50 to-emerald-100 opacity-0 group-hover:opacity-100 transition-all duration-300" />
           <div className="relative z-10">
-            <div className="text-5xl mb-3">🎓</div>
+            <div className="flex justify-center mb-3 text-green-600">
+              <GraduationCap className="w-12 h-12" strokeWidth={1.8} />
+            </div>
             <h3 className="text-2xl font-semibold text-slate-800 mb-2">
               I&apos;m a Student
             </h3>

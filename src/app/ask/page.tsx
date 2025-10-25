@@ -1,8 +1,7 @@
 "use client";
 
-
 import { useState } from "react";
-import { Send } from "lucide-react";
+import { Send, AlertCircle, WifiOff, Bot } from "lucide-react";
 import UpgradeButton from "../components/upgradeButton";
 
 export default function AskPage() {
@@ -12,10 +11,11 @@ export default function AskPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000";
+  const BACKEND_URL =
+    process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000";
 
   const USER_ID = "demo-user";
-  const USER_NAME = ""; 
+  const USER_NAME = "";
 
   const handleSend = async () => {
     if (!input.trim()) return;
@@ -31,7 +31,7 @@ export default function AskPage() {
         headers: {
           "Content-Type": "application/json",
           "x-user-id": USER_ID,
-          "x-user-name": USER_NAME, 
+          "x-user-name": USER_NAME,
         },
         body: JSON.stringify({ message: input }),
       });
@@ -40,19 +40,16 @@ export default function AskPage() {
         const err = await res.json();
         setMessages((prev) => [
           ...prev,
-          { role: "ai", content: `❌ Error: ${err.detail}` },
+          { role: "ai", content: `Error: ${err.detail}` },
         ]);
       } else {
         const data = await res.json();
-        setMessages((prev) => [
-          ...prev,
-          { role: "ai", content: data.reply },
-        ]);
+        setMessages((prev) => [...prev, { role: "ai", content: data.reply }]);
       }
     } catch (error) {
       setMessages((prev) => [
         ...prev,
-        { role: "ai", content: "⚠️ Network error. Please try again." },
+        { role: "ai", content: "Network error. Please try again." },
       ]);
     } finally {
       setLoading(false);
@@ -70,12 +67,15 @@ export default function AskPage() {
     <div className="min-h-screen bg-slate-50 flex flex-col items-center py-6 px-4 sm:px-6">
       <div className="w-full max-w-5xl bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col h-[80vh]">
         <div className="border-b border-slate-200 px-6 py-4 flex justify-between items-center">
-          <h2 className="text-xl font-semibold text-slate-800">Ask UAARN 🤖</h2>
+          <h2 className="text-xl font-semibold text-slate-800 flex items-center gap-2">
+            <Bot className="w-5 h-5 text-blue-600" />
+            Ask UAARN
+          </h2>
           <div>
             <span className="text-sm text-slate-500 mr-4">
               Your AI Study Companion
             </span>
-            <UpgradeButton/>
+            <UpgradeButton />
           </div>
         </div>
 
@@ -100,7 +100,19 @@ export default function AskPage() {
                     : "bg-slate-100 text-slate-800 rounded-bl-none"
                 }`}
               >
-                {msg.content}
+                {msg.content.includes("Error:") ? (
+                  <div className="flex items-center gap-2 text-red-600">
+                    <AlertCircle className="w-4 h-4" />
+                    <span>{msg.content}</span>
+                  </div>
+                ) : msg.content.includes("Network error") ? (
+                  <div className="flex items-center gap-2 text-yellow-600">
+                    <WifiOff className="w-4 h-4" />
+                    <span>{msg.content}</span>
+                  </div>
+                ) : (
+                  msg.content
+                )}
               </div>
             </div>
           ))}
